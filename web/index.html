@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de Substituição de Páginas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Simulador de Substituição de Páginas</h1>
+<p class="sub">Sistemas Operacionais · motor em Python, interface em JavaScript</p>
+
+<section class="card">
+<h2>Configuração</h2>
+<div class="grid">
+<div><label for="algo">Algoritmo (--algo)</label>
+<select id="algo"><option value="fifo">FIFO</option><option value="lru" selected>LRU</option><option value="opt">Ótimo</option><option value="clock">Segunda Chance/Clock</option><option value="nru">NRU</option><option value="lfu">LFU</option><option value="mfu">MFU</option></select></div>
+<div><label for="frames">Frames (--frames)</label><input id="frames" type="number" min="1" max="1000" step="1" value="3"></div>
+<div><label for="file">Arquivo .trace (--trace)</label><input id="file" type="file" accept=".trace,.txt,text/plain"></div>
+</div>
+<div style="margin-top:12px"><label for="trace">Cadeia de referências (uma por linha: página e, opcionalmente, R ou W)</label>
+<textarea id="trace" spellcheck="false"></textarea></div>
+<div class="row"><span class="mut">Exemplos:</span>
+<button data-p="silberschatz2001.trace">silberschatz2001.trace</button><button data-p="belady.trace">belady.trace</button><button data-p="escritas.trace">escritas.trace</button></div>
+<div class="row">
+<button class="pri" id="bRun">Executar tudo</button>
+<button id="bPrev">◀ Voltar</button><button id="bNext">Avançar ▶</button>
+<button id="bPlay">▶ Reproduzir</button><button id="bReset">Reiniciar</button>
+</div>
+<div class="err" id="err" role="alert"></div>
+</section>
+
+<section class="card">
+<h2>Métricas <span id="mProg" class="mut" style="font-weight:400"></span></h2>
+<div class="metrics">
+<div><b id="mRef">0</b><span>Referências</span></div>
+<div><b id="mF">0</b><span>Faltas de página</span></div>
+<div><b id="mT">—</b><span>Taxa de faltas</span></div>
+<div><b id="mE">0</b><span>Evicções</span></div>
+<div><b id="mW">0</b><span>Escritas em disco</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Linha do tempo dos frames</h2>
+<div class="scroll" id="tl"></div>
+<div class="legend">Verde = acerto · vermelho = falta · célula amarela = página que entrou · ● = a página removida foi gravada em disco (M = 1) · W = acesso de escrita</div>
+</section>
+
+<section class="two">
+<div class="card"><h2>Resumo</h2><pre id="sum"></pre></div>
+<div class="card"><h2>Modo verbose</h2><pre id="verb"></pre></div>
+</section>
+
+<section class="card">
+<h2>Comparar todos os algoritmos</h2>
+<div class="row" style="margin-top:0"><div style="max-width:260px"><label for="cmpF">Frames a comparar (separados por vírgula)</label><input id="cmpF" value="3,4"></div>
+<button id="bCmp" style="align-self:flex-end">Comparar</button></div>
+<div class="scroll" id="cmp" style="margin-top:12px"></div>
+<div class="legend">Faltas de página (evicções / escritas em disco). Se aumentar os frames aumenta as faltas, a coluna Belady marca a anomalia.</div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
